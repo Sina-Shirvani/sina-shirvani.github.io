@@ -1,0 +1,110 @@
+.topology {
+  --topology-gap: 12px;
+  --topology-padding: 16px;
+  --topology-font-size: 12px;
+  --topology-control-size: 44px;
+  --topology-width: 640px;
+  --topology-row-height: 68px;
+  --topology-icon-size: 16px;
+  grid-column: 1 / -1;
+  width: min(100%, var(--topology-width));
+  min-width: 0;
+  margin: var(--topology-padding) auto 0;
+  padding: var(--topology-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px var(--topology-gap);
+  margin-block-end: var(--topology-gap);
+  font-weight: 600;
+}
+
+.caption span {
+  color: var(--muted-foreground);
+  font: var(--topology-font-size)/1.6 var(--font-mono);
+}
+
+.map {
+  position: relative;
+  inline-size: 100%;
+  min-block-size: calc(8 * var(--topology-row-height));
+}
+
+.links {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+}
+
+.links path {
+  fill: none;
+  stroke: var(--muted-foreground);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.packets { display: none; fill: var(--primary); }
+.links[data-running] .packets { display: inline; }
+
+.node {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-1);
+  position: absolute;
+  z-index: 1;
+  inset: var(--y) auto auto var(--x);
+  transform: translate(-50%, -50%);
+  min-width: var(--topology-control-size);
+  min-height: var(--topology-control-size);
+  width: 30%;
+  padding: 3px 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font: 600 var(--topology-font-size)/1.15 var(--font-sans);
+  cursor: pointer;
+}
+
+.icon {
+  inline-size: var(--topology-icon-size);
+  block-size: var(--topology-icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node[data-active] {
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.tooltip {
+  min-block-size: 4lh;
+  margin-block-start: var(--topology-gap);
+  padding: 8px var(--topology-gap);
+  border-top: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: var(--topology-font-size);
+}
+
+.tooltip strong { color: var(--foreground); }
+
+@media (min-width: 761px) {
+  .topology { margin-block-start: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links[data-running] .packets { display: none; }
+}

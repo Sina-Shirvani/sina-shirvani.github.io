@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Static Routing",
+    "description": "Static routes and routed connectivity.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/01-static-routing"
+  },
+  {
+    "title": "OSPF Fundamentals",
+    "description": "OSPF adjacency and route learning.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/02-ospf-fundamentals"
+  },
+  {
+    "title": "OSPF Routing",
+    "description": "Dynamic routing with OSPF.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/03-ospf-routing"
+  },
+  {
+    "title": "DHCP, DNS and Encapsulation",
+    "description": "Infrastructure services and application connectivity.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/04-dhcp-dns-encapsulation"
+  },
+  {
+    "title": "HTTP Access with NAT/PAT",
+    "description": "Application connectivity through the network edge.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/05-http-nat-pat"
+  },
+  {
+    "title": "HSRP Fundamentals",
+    "description": "First-hop gateway redundancy.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/06-hsrp-fundamentals"
+  },
+  {
+    "title": "First-Hop Redundancy and LACP Evidence",
+    "description": "Redundant topology with captured EtherChannel output.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/07-first-hop-redundancy"
+  },
+  {
+    "title": "LACP and Spanning Tree",
+    "description": "EtherChannel and alternate or blocked spanning-tree paths.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/08-lacp-stp"
+  },
+  {
+    "title": "Switch Port Security",
+    "description": "Access-port MAC restrictions.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/09-port-security"
+  },
+  {
+    "title": "Port Security and BPDU Guard",
+    "description": "Access-port protection and spanning-tree edge safeguards.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/10-port-security-bpdu-guard"
+  },
+  {
+    "title": "DHCP Snooping",
+    "description": "Trusted DHCP paths and access-switch protection.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/11-dhcp-snooping"
+  },
+  {
+    "title": "Dynamic ARP Inspection",
+    "description": "ARP validation and MAC-based filtering.",
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/12-dynamic-arp-inspection"
+  },
+  {
+    "title": "Home Wireless Network",
+    "description": null,
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/14-home-wireless"
+  },
+  {
+    "title": "Enterprise Capstone",
+    "description": null,
+    "url": "https://github.com/Sina-Shirvani/Networking-Labs/tree/main/packet-tracer/15-enterprise-capstone"
+  }
+]

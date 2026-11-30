@@ -13,12 +13,16 @@ jobs:
   playwright:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: portfolio-source
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: '24.11.1'
           cache: npm
+          cache-dependency-path: portfolio-source/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
@@ -28,7 +32,7 @@ jobs:
         with:
           name: portfolio-playwright-report
           path: |
-            playwright-report/
-            test-results/
+            portfolio-source/playwright-report/
+            portfolio-source/test-results/
           retention-days: 14
           if-no-files-found: warn
