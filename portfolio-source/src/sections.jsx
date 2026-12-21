@@ -1,3 +1,4 @@
+import { Sketch } from './components/Sketch.jsx';
 import React, { useEffect, useRef, useState } from 'react';
 export function About() {
   return (
@@ -36,16 +37,8 @@ export function Skills() {
       <div className="capability-grid" onPointerMove={positionSkillGlow}>
         <article className="capability-card">
           <div className="capability-top">
-            <span className="capability-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-network" aria-hidden="true">
-                <rect x="16" y="16" width="6" height="6" rx="1" />
-                <rect x="2" y="16" width="6" height="6" rx="1" />
-                <rect x="9" y="2" width="6" height="6" rx="1" />
-                <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3" />
-                <path d="M12 12V8" />
-              </svg>
-            </span>
-            <span className="card-number">{"01"}</span>
+            <Sketch name="routing" />
+            <span className="card-number">01</span>
           </div>
           <h3>{"Routing, switching & WAN"}</h3>
           <p>{"Hands-on operations across production and multi-site networks, from Layer 2/3 fault isolation through dynamic routing, redundancy, and secure connectivity."}</p>
@@ -60,13 +53,8 @@ export function Skills() {
         </article>
         <article className="capability-card">
           <div className="capability-top">
-            <span className="capability-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shield-check" aria-hidden="true">
-                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
-                <path d="m9 12 2 2 4-4" />
-              </svg>
-            </span>
-            <span className="card-number">{"02"}</span>
+            <Sketch name="firewall" />
+            <span className="card-number">02</span>
           </div>
           <h3>{"Security & network access"}</h3>
           <p>{"Practical firewall, segmentation, NAT, policy, and VPN administration focused on continuity, controlled access, and clear troubleshooting paths."}</p>
@@ -81,23 +69,8 @@ export function Skills() {
         </article>
         <article className="capability-card">
           <div className="capability-top">
-            <span className="capability-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-server-cog" aria-hidden="true">
-                <path d="m10.852 14.772-.383.923" />
-                <path d="M13.148 14.772a3 3 0 1 0-2.296-5.544l-.383-.923" />
-                <path d="m13.148 9.228.383-.923" />
-                <path d="m13.53 15.696-.382-.924a3 3 0 1 1-2.296-5.544" />
-                <path d="m14.772 10.852.923-.383" />
-                <path d="m14.772 13.148.923.383" />
-                <path d="M4.5 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-.5" />
-                <path d="M4.5 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-.5" />
-                <path d="M6 18h.01" />
-                <path d="M6 6h.01" />
-                <path d="m9.228 10.852-.923-.383" />
-                <path d="m9.228 13.148-.923.383" />
-              </svg>
-            </span>
-            <span className="card-number">{"03"}</span>
+            <Sketch name="recovery" />
+            <span className="card-number">03</span>
           </div>
           <h3>{"Systems, virtualization & recovery"}</h3>
           <p>{"Windows and virtual infrastructure administration with disciplined backup, restore readiness, lifecycle support, and end-user operations."}</p>
@@ -112,14 +85,8 @@ export function Skills() {
         </article>
         <article className="capability-card">
           <div className="capability-top">
-            <span className="capability-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-code-xml" aria-hidden="true">
-                <path d="m18 16 4-4-4-4" />
-                <path d="m6 8-4 4 4 4" />
-                <path d="m14.5 4-5 16" />
-              </svg>
-            </span>
-            <span className="card-number">{"04"}</span>
+            <Sketch name="monitoring" />
+            <span className="card-number">04</span>
           </div>
           <h3>{"Monitoring & automation"}</h3>
           <p>{"Telemetry-driven incident response and repeatable administration using monitoring, log correlation, scripting, and documented runbooks."}</p>
@@ -133,6 +100,10 @@ export function Skills() {
           </div>
         </article>
         <article className="capability-card">
+          <div className="capability-top">
+            <Sketch name="vpn" />
+            <span className="card-number">05</span>
+          </div>
           <h3>Network access, VPNs &amp; secure administration</h3>
           <div className="tool-list" aria-label="Network access and secure administration skills">
             <span>802.1X / RADIUS / MAB</span>
@@ -145,6 +116,10 @@ export function Skills() {
           </div>
         </article>
         <article className="capability-card">
+          <div className="capability-top">
+            <Sketch name="identity" />
+            <span className="card-number">06</span>
+          </div>
           <h3>Identity integration, SSO &amp; authentication hardening</h3>
           <div className="tool-list" aria-label="Identity integration and authentication hardening skills">
             <span>Kerberos / LDAP / LDAPS</span>
@@ -202,7 +177,7 @@ export function Experience() {
         <div className="experience-list" ref={timeline}>
           <article className="experience-card">
             <div className="experience-meta">
-              <span>{"01"}</span>
+              <span className="stop-number">{"01"}</span>
               <p>{"Dec 2025 — Sep 2026"}</p>
             </div>
             <div className="experience-body">
@@ -232,7 +207,7 @@ export function Experience() {
           </article>
           <article className="experience-card">
             <div className="experience-meta">
-              <span>{"02"}</span>
+              <span className="stop-number">{"02"}</span>
               <p>{"May 2024 — Jan 2026"}</p>
             </div>
             <div className="experience-body">
@@ -262,7 +237,7 @@ export function Experience() {
           </article>
           <article className="experience-card">
             <div className="experience-meta">
-              <span>{"03"}</span>
+              <span className="stop-number">{"03"}</span>
               <p>{"Jan 2024 — Mar 2024"}</p>
             </div>
             <div className="experience-body">
@@ -286,7 +261,7 @@ export function Experience() {
           </article>
           <article className="experience-card">
             <div className="experience-meta">
-              <span>{"04"}</span>
+              <span className="stop-number">{"04"}</span>
               <p>{"May 2021 — Oct 2022"}</p>
             </div>
             <div className="experience-body">
@@ -310,7 +285,7 @@ export function Experience() {
           </article>
           <article className="experience-card">
             <div className="experience-meta">
-              <span>{"05"}</span>
+              <span className="stop-number">{"05"}</span>
               <p>{"Jan 2019 — May 2021"}</p>
             </div>
             <div className="experience-body">
@@ -533,13 +508,13 @@ export function Contact() {
                 {Object.keys(options).map(option => (
                   <label key={option}>
                     <input type="radio" name={legend} checked={option === selected} onChange={() => choose(option)} />
-                    <span>{option}</span>
+                    <span>{option}<svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M2 8l4 4L14 4" stroke="currentColor" fill="none" strokeWidth="2"/></svg></span>
                   </label>
                 ))}
               </div>
             </fieldset>
           ))}
-          <div className="message-fields">
+          <div className="message-fields" role="group" aria-label="Optional contact details">
             {[
               ['Your name', name, setName],
               ['Company', company, setCompany],

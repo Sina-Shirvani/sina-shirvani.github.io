@@ -3,11 +3,29 @@ import { Navigation, Hero, TechnologyStrip, Footer } from './site-layout.jsx';
 import { About, Skills, Experience, Contributions, Credentials, Contact } from './sections.jsx';
 import { Projects } from './projects.jsx';
 
+// Scroll position and theme belong to the shell. Keep content state local.
+const PageContent = React.memo(function PageContent() {
+  return (
+    <>
+      <Hero />
+      <TechnologyStrip />
+      <About />
+      <Skills />
+      <Experience />
+      <Projects />
+      <Contributions />
+      <Credentials />
+      <Contact />
+      <Footer />
+    </>
+  );
+});
+
 export function Portfolio() {
   const shell = useRef(null);
   const scrollProgress = useRef(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [activeSection, setActiveSection] = useState('');
+  const [activeSection, setActiveSection] = useState('portfolio-content');
   const [lightTheme, setLightTheme] = useState(() => {
     try { return localStorage.getItem('portfolio-theme') === 'light'; }
     catch { return false; }
@@ -90,16 +108,7 @@ export function Portfolio() {
       <div className="scroll-progress" ref={scrollProgress} aria-hidden="true" />
       <main id="top" className="site-shell" tabIndex={-1} ref={shell}>
         <Navigation activeSection={activeSection} lightTheme={lightTheme} onThemeToggle={() => setLightTheme(value => !value)} />
-        <Hero />
-        <TechnologyStrip />
-        <About />
-        <Skills />
-        <Experience />
-        <Projects />
-        <Contributions />
-        <Credentials />
-        <Contact />
-        <Footer />
+        <PageContent />
       </main>
       <a className="button floating-top" href="#top" hidden={!showBackToTop || activeSection === 'contact'}>
         Back to top <span aria-hidden="true">↑</span>

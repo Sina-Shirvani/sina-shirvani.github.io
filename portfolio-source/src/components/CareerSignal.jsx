@@ -7,6 +7,7 @@ const stats = [
   ['User accounts administered', 300, '+'],
 ];
 
+const countFormat = new Intl.NumberFormat('en-US');
 const terminalLine = 'verify --continuity --recovery';
 
 export function CareerSignal() {
@@ -46,28 +47,6 @@ export function CareerSignal() {
     };
   }, []);
 
-  function runCommand(event) {
-    event.preventDefault();
-    const input = command.trim().toLowerCase();
-    if (!input) return;
-    setCommand('');
-    if (input === 'help') return setOutput(commands);
-    if (input === 'resume') {
-      document.querySelector('.hero-actions a[download]')?.click();
-      return setOutput('Download Résumé (PDF)');
-    }
-    if (Object.hasOwn(destinations, input)) {
-      const target = document.getElementById(destinations[input]);
-      if (!target) return;
-      location.hash = target.id;
-      target.tabIndex = -1;
-      target.focus({ preventScroll: true });
-      target.scrollIntoView();
-      return setOutput(target.querySelector('h2')?.textContent ?? input);
-    }
-    setOutput(commands);
-  }
-
   return (
     <section className="career-signal" aria-labelledby="career-signal-title" ref={panel}>
       <p className="eyebrow">CAREER SIGNAL</p>
@@ -76,7 +55,7 @@ export function CareerSignal() {
         {stats.map(([label, value, suffix]) => (
           <div key={label}>
             <dt>{label}</dt>
-            <dd><span aria-hidden="true">{Number((value * progress).toFixed(value % 1 ? 1 : 0)).toLocaleString('en-US')}{suffix}</span><span className="career-sr">{value.toLocaleString('en-US')}{suffix}</span></dd>
+            <dd><span aria-hidden="true">{countFormat.format(Number((value * progress).toFixed(value % 1 ? 1 : 0)))}{suffix}</span><span className="career-sr">{countFormat.format(value)}{suffix}</span></dd>
           </div>
         ))}
       </dl>

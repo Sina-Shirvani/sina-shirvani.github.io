@@ -50,7 +50,7 @@ export function CampusTopology() {
           ))}
         </fieldset>
         <div className="topology-explanation" aria-live="polite" aria-atomic="true">
-          <h5>{selected.label}</h5>
+          <h4>{selected.label}</h4>
           <p>{selected.description}</p>
         </div>
       </div>

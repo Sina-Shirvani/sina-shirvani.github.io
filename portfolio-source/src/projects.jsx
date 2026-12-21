@@ -1,3 +1,4 @@
+import { Sketch } from './components/Sketch.jsx';
 import React from 'react';
 import { CampusTopology } from './campus-topology.jsx';
 import { LabLibrary } from "./lab-library.jsx";
@@ -19,17 +20,9 @@ export function Projects() {
       </div>
       <div className="project-list">
         <article className="project-card project-cyan">
-          <div className="project-id">{"LAB / 01"}</div>
-          <div className="project-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-cable" aria-hidden="true">
-              <path d="M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z" />
-              <path d="M17 21v-2" />
-              <path d="M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10" />
-              <path d="M21 21v-2" />
-              <path d="M3 5V3" />
-              <path d="M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z" />
-              <path d="M7 5V3" />
-            </svg>
+          <div className="project-id">
+            <span>{"LAB / 01"}</span>
+            <Sketch name="campus" />
           </div>
           <div className="project-main">
             <h3>{"Enterprise large-scale network simulation"}</h3>
@@ -68,13 +61,9 @@ export function Projects() {
           </details>
         </article>
         <article className="project-card project-violet">
-          <div className="project-id">{"LAB / 02"}</div>
-          <div className="project-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-code-xml" aria-hidden="true">
-              <path d="m18 16 4-4-4-4" />
-              <path d="m6 8-4 4 4 4" />
-              <path d="m14.5 4-5 16" />
-            </svg>
+          <div className="project-id">
+            <span>{"LAB / 02"}</span>
+            <Sketch name="capstone" />
           </div>
           <div className="project-main">
             <h3>{"Enterprise network design & automation capstone"}</h3>
@@ -123,13 +112,9 @@ export function Projects() {
           </details>
         </article>
         <article className="project-card project-cyan" id="terraform-ansible-lab">
-          <div className="project-id">{"LAB / 03"}</div>
-          <div className="project-icon" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-square-terminal" aria-hidden="true">
-              <path d="m7 11 2-2-2-2" />
-              <path d="M11 13h4" />
-              <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-            </svg>
+          <div className="project-id">
+            <span>{"LAB / 03"}</span>
+            <Sketch name="automation" />
           </div>
           <div className="project-main">
             <h3>{"Terraform & Ansible switch automation"}</h3>
