@@ -98,8 +98,9 @@ export function NetworkHero() {
       timer = window.setInterval(pulsePackets, packetInterval);
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const observer = new IntersectionObserver(entries => {
+      // Rapid rack jumps can queue exit and re-entry in one callback.
+      visible = entries[entries.length - 1].isIntersecting;
       updateAnimation();
     });
 
