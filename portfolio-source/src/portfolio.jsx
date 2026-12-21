@@ -109,7 +109,7 @@ export function Portfolio() {
           Message me
         </a>
       )}
-      <a className="button floating-top" href="#top" hidden={!showBackToTop}>
+      <a className="button floating-top" href="#top" hidden={!showBackToTop || activeSection === 'contact'}>
         Back to top <span aria-hidden="true">↑</span>
       </a>
     </div>

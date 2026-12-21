@@ -83,8 +83,8 @@ test('keyboard menu and navigation keep destinations visible', async ({ page }) 
     expect(section.y).toBeLessThan(page.viewportSize().height);
   }
   const top = page.locator('.floating-top');
-  await expect(top).toBeVisible();
-  await top.click();
+  await expect(top).toBeHidden();
+  await page.locator('.back-top').click();
   await expect(top).toBeHidden();
   await expect(page.locator('#top')).toBeFocused();
 });
