@@ -1,3 +1,4 @@
+import { Rack } from './components/Rack.jsx';
 import React from 'react';
 import { Button } from './components/Button.jsx';
 import { NetworkHero } from './components/NetworkHero.jsx';
@@ -37,6 +38,14 @@ export function Navigation({ activeSection, lightTheme, onThemeToggle }) {
           <span className="availability-desktop">{"Open to opportunities"}</span>
           <span className="availability-mobile">{"Contact"}</span>
         </a>
+        {activeSection !== 'contact' && (
+          <a className="button button-primary message-tab" href="#contact">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+              <path d="M5 3h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4V5a2 2 0 0 1 2-2ZM7 9h10M7 13h6" />
+            </svg>
+            Message me
+          </a>
+        )}
         <button className="theme-toggle" type="button" aria-label="Light mode" aria-pressed={lightTheme} onClick={onThemeToggle}>
           <span aria-hidden="true">{lightTheme ? '☾' : '☀'}</span>
         </button>
@@ -46,17 +55,10 @@ export function Navigation({ activeSection, lightTheme, onThemeToggle }) {
 }
 
 export function Hero() {
-  function traceGrid(event) {
-    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const panel = event.currentTarget;
-    const bounds = panel.getBoundingClientRect();
-    panel.style.setProperty('--grid-x', `${event.clientX - bounds.left}px`);
-    panel.style.setProperty('--grid-y', `${event.clientY - bounds.top}px`);
-  }
-
+  const diagram = React.useRef(null);
   return (
     <section id="portfolio-content" className="hero section-wrap" tabIndex="-1" aria-labelledby="hero-title">
-      <div className="hero-intro" onPointerMove={traceGrid}>
+      <div className="hero-intro">
       <div className="hero-identity">
         <div className="eyebrow reveal reveal-1"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-square-terminal" aria-hidden="true">
             <path d="m7 11 2-2-2-2" />
@@ -80,12 +82,14 @@ export function Hero() {
           <a className="text-link" href="#experience">{"View experience"}</a>
         </div>
         <div className="location-line reveal reveal-4">
+          <span className="location-item">
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-map-pin" aria-hidden="true">
             <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
             <circle cx="12" cy="10" r="3" />
           </svg>
           <span>{"Yerevan, Armenia"}</span>
-          <span className="line-divider" />
+          </span>
+          <span className="location-item">
           <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-earth" aria-hidden="true">
             <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" />
             <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" />
@@ -93,11 +97,13 @@ export function Hero() {
             <circle cx="12" cy="12" r="10" />
           </svg>
           <span>{"On-site · Hybrid · Remote"}</span>
+          </span>
         </div>
       </div>
-        <CareerSignal />
+        <Rack diagram={diagram} />
       </div>
-      <NetworkHero />
+      <CareerSignal />
+      <div ref={diagram} className="diagram-wrap"><NetworkHero /></div>
     </section>
   );
 }

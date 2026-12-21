@@ -173,3 +173,26 @@ test('message shortcut, topic selection and editable contact links', async ({ pa
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test('rack shortcuts expose the existing topology with keyboard and pointer', async ({page}) => {
+  await page.goto('/');
+  await page.bringToFront();
+  const controls = page.locator('.rack-layer').getByRole('button');
+  await expect(controls).toHaveCount(4);
+  await expect(page.locator('[data-node-id]')).toHaveCount(20);
+  for (const [index, id] of ['edge','core','esxi','san'].entries()) {
+    const button = controls.nth(index);
+    if (index % 2) await button.click();
+    else await button.press(index ? 'Space' : 'Enter');
+    await expect(page.locator('[data-node-id="' + id + '"]')).toBeFocused();
+    await expect(page.getByRole('tooltip')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('tooltip')).toHaveCount(0);
+  }
+  await expect(page.locator('.diagram-wrap svg[data-running]')).toHaveCount(0);
+  await expect(page.locator('.diagram-wrap svg').first()).toBeInViewport();
+  await page.emulateMedia({reducedMotion: 'no-preference'});
+  await expect(page.locator('.diagram-wrap svg[data-running]')).toHaveCount(1);
+  await page.evaluate(() => window.scrollTo({top:document.body.scrollHeight, behavior:'instant'}));
+  await expect(page.locator('.diagram-wrap svg[data-running]')).toHaveCount(0);
+});
