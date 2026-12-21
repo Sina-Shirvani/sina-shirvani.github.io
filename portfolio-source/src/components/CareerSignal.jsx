@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 const stats = [
   ['Network availability', 99.5, '%'],
   ['Endpoints supported', 180, ''],
-  ['Tickets handled', 2000, '+'],
+  ['NOC ticket closure target', 20, '/day'],
   ['User accounts administered', 300, '+'],
 ];
 

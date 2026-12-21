@@ -46,8 +46,17 @@ export function Navigation({ activeSection, lightTheme, onThemeToggle }) {
 }
 
 export function Hero() {
+  function traceGrid(event) {
+    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const panel = event.currentTarget;
+    const bounds = panel.getBoundingClientRect();
+    panel.style.setProperty('--grid-x', `${event.clientX - bounds.left}px`);
+    panel.style.setProperty('--grid-y', `${event.clientY - bounds.top}px`);
+  }
+
   return (
     <section id="portfolio-content" className="hero section-wrap" tabIndex="-1" aria-labelledby="hero-title">
+      <div className="hero-intro" onPointerMove={traceGrid}>
       <div className="hero-identity">
         <div className="eyebrow reveal reveal-1"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-square-terminal" aria-hidden="true">
             <path d="m7 11 2-2-2-2" />
@@ -56,9 +65,6 @@ export function Hero() {
           </svg>{"NETWORK & SYSTEMS ENGINEER"}</div>
         <h1 id="hero-title" className="reveal reveal-2">{"Ahmad (Sina)"}<span>{"Shirvani."}</span></h1>
       </div>
-      <figure className="portrait">
-        <img src="./assets/ahmad-shirvani.webp" srcSet="./assets/ahmad-shirvani-small.webp 420w, ./assets/ahmad-shirvani.webp 800w" sizes="(max-width: 760px) 168px, 350px" width="800" height="1000" fetchPriority="high" alt="Ahmad Shirvani in a navy suit and burgundy tie" />
-      </figure>
       <div className="hero-copy">
         <p className="hero-lede reveal reveal-3">{"I keep production and multi-site networks running. My work spans Cisco and MikroTik networking, Windows Server, VMware, and infrastructure monitoring."}</p>
         <div className="hero-actions reveal reveal-4">
@@ -89,7 +95,8 @@ export function Hero() {
           <span>{"On-site · Hybrid · Remote"}</span>
         </div>
       </div>
-      <CareerSignal />
+        <CareerSignal />
+      </div>
       <NetworkHero />
     </section>
   );

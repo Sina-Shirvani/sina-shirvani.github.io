@@ -251,7 +251,7 @@ export function Experience() {
               <details className="experience-disclosure" open>
                 <summary>Role details</summary>
                 <ul>
-                  <li>Handled <mark className="metric-chip">2,000+</mark> tickets. During a four-month NOC assignment within this role, performed routine server and service checks and had an assigned target of closing 20 mixed-work tickets per day.</li>
+                  <li>During a four-month NOC assignment within this role, performed routine server and service checks and had an assigned target of closing 20 mixed-work tickets per day.</li>
                   <li>{"Troubleshot routing, switching, VPN, DNS/DHCP, Windows, and macOS issues across client environments."}</li>
                   <li>{"Improved service reliability across eight recurring client sites through Cisco and MikroTik configuration, VLAN trunks, routing protocols, firewall policies, ACL/NAT, and secure site-to-site VPNs."}</li>
                   <li>{"Administered Active Directory and Microsoft 365 identity controls across multiple environments, streamlining provisioning and offboarding for 300+ user accounts."}</li>
@@ -445,8 +445,60 @@ export function Credentials() {
   );
 }
 
+const introductions = {
+  Recruiter: 'I’m recruiting',
+  'Hiring manager': 'I’m hiring for my team',
+  'Project owner': 'I’m planning a project',
+  'Fellow engineer': 'I’m a fellow engineer',
+};
+
+const inquiries = {
+  'Network engineering': 'Could we discuss a network engineering opportunity?',
+  'Systems administration': 'Could we discuss a systems administration opportunity?',
+  'Network support': 'Could we talk about network support and troubleshooting?',
+  'Routing & switching': 'Could we discuss a project involving VLANs, routing and switching?',
+  'Windows Server & AD': 'Could we talk about Windows Server, Active Directory and DNS?',
+  'Monitoring & NOC': 'Could we discuss a NOC role focused on monitoring and troubleshooting?',
+  'VPNs & firewalls': 'Could we discuss a VPN or firewall project?',
+  'VMware & recovery': 'Could we discuss virtualization, backups and recovery?',
+  'Résumé & availability': 'Could you share your résumé and current availability?',
+};
+
+const channels = [
+  ['WhatsApp', '+374 55 318247', 'https://wa.me/37455318247', 'M21 11a9 9 0 1 0-17 4L3 21l6-2a9 9 0 0 0 12-8Z'],
+  ['Telegram', '+374 55 318247', 'https://t.me/+37455318247', 'M2 10 22 3l-5 18-6-6-4 3v-5l11-7-9 9'],
+  ['Call', '+374 55 318247', 'tel:+37455318247', 'M4 3h5l1 5-3 2q2 5 7 7l2-3 5 1v5C11 23 1 13 4 3Z'],
+  ['LinkedIn profile', 'ahmad-shirvani-it', 'https://www.linkedin.com/in/ahmad-shirvani-it/', 'M5 9v11M5 4v1M10 20V9m0 5a5 5 0 0 1 10 0v6'],
+  ['GitHub projects', 'Sina-Shirvani', 'https://github.com/Sina-Shirvani', 'm7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18'],
+];
+
 export function Contact() {
   const email = 'ahmad.shirvani.1992@gmail.com';
+  const [role, setRole] = useState('Recruiter');
+  const [topic, setTopic] = useState('Network engineering');
+  const [name, setName] = useState('');
+  const [company, setCompany] = useState('');
+  const [time, setTime] = useState('');
+  const [edited, setEdited] = useState(null);
+  const [feedback, setFeedback] = useState('');
+  const draft = [
+    'Hi Ahmad,',
+    name.trim() && `I’m ${name.trim()}.`,
+    introductions[role] + (company.trim() ? ` at ${company.trim()}` : '') + '.',
+    inquiries[topic],
+    time.trim() && `Would ${time.trim()} work for a call?`,
+  ].filter(Boolean).join(' ');
+  const message = edited ?? draft;
+  const encoded = encodeURIComponent(message);
+
+  async function copyDraft() {
+    try {
+      await navigator.clipboard.writeText(message);
+      setFeedback('Message copied. Paste it into LinkedIn.');
+    } catch {
+      setFeedback('Select and copy the message manually before opening LinkedIn.');
+    }
+  }
   const [copyStatus, setCopyStatus] = useState('');
 
   async function copyEmail() {
@@ -461,38 +513,67 @@ export function Contact() {
   return (
     <section id="contact" className="contact section-wrap section-block">
       <div className="contact-panel">
-        <div className="contact-orbit" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-layers" aria-hidden="true">
-            <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
-            <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
-            <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" />
-          </svg>
-        </div>
         <div className="contact-copy">
           <div className="eyebrow"><span className="status-dot" aria-hidden="true" />{"OPEN TO NETWORK & SYSTEMS ROLES"}</div>
           <h2>{"Let's build infrastructure teams can trust."}</h2>
           <p>{"Based in Yerevan, Armenia. Open to on-site, hybrid, and remote roles in network engineering, systems engineering, and network support."}</p>
           <p className="relocation-note"><strong>{"Open to relocation."}</strong>{" A visa or work permit is required."}</p>
         </div>
+        <div className="message-builder" onChange={() => setFeedback('')}>
+          <h3>Message me</h3>
+          <p>Choose a topic and edit the draft. You send it from your own app.</p>
+          {[
+            ['I’m a', introductions, role, setRole],
+            ['Let’s discuss', inquiries, topic, setTopic],
+          ].map(([legend, options, selected, choose]) => (
+            <fieldset key={legend}>
+              <legend>{legend}</legend>
+              <div className="message-options">
+                {Object.keys(options).map(option => (
+                  <label key={option}>
+                    <input type="radio" name={legend} checked={option === selected} onChange={() => choose(option)} />
+                    <span>{option}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ))}
+          <div className="message-fields">
+            {[
+              ['Your name', name, setName],
+              ['Company', company, setCompany],
+              ['Call time and zone', time, setTime],
+            ].map(([label, value, update]) => (
+              <label key={label}>{label}<input placeholder="Optional" value={value} onChange={event => update(event.target.value)} /></label>
+            ))}
+          </div>
+          <label htmlFor="contact-message">Your message</label>
+          <textarea id="contact-message" rows={5} value={message} onChange={event => setEdited(event.target.value)} />
+          {edited !== null && <button type="button" className="button button-secondary" onClick={() => { setEdited(null); setFeedback(''); }}>Rebuild from selections</button>}
+          <div className="message-options send-actions">
+            {message.trim() && <>
+              <a className="button button-primary" href={`https://wa.me/37455318247?text=${encoded}`} target="_blank" rel="noreferrer">WhatsApp</a>
+              <a className="button button-secondary" href={`https://t.me/+37455318247?text=${encoded}`} target="_blank" rel="noreferrer">Telegram</a>
+              <a className="button button-secondary" href={`mailto:${email}?subject=${encodeURIComponent(topic)}&body=${encoded}`}>Email</a>
+              <a className="button button-secondary" href="https://www.linkedin.com/in/ahmad-shirvani-it/" target="_blank" rel="noreferrer" onClick={copyDraft}>LinkedIn</a>
+            </>}
+          </div>
+          <small role="status">{feedback || (message.trim() ? 'LinkedIn opens my profile and copies your draft for pasting.' : 'Enter a message to choose an app.')}</small>
+        </div>
         <div className="contact-actions contact-links">
-          <a className="button button-secondary" href="./Ahmad-Shirvani-Master-Resume.pdf" download>{"Download Résumé (PDF)"}</a>
-          <a className="button button-primary" href={`mailto:${email}`}><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-mail" aria-hidden="true">
-              <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-            </svg>{"Email Ahmad"}</a>
-          <a className="button button-secondary" href="https://www.linkedin.com/in/ahmad-shirvani-it/" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-earth" aria-hidden="true">
-              <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54" />
-              <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17" />
-              <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05" />
-              <circle cx="12" cy="12" r="10" />
-            </svg>{"LinkedIn profile"}</a>
-          <a className="button button-secondary" href="https://github.com/Sina-Shirvani" target="_blank" rel="noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-code-xml" aria-hidden="true">
-              <path d="m18 16 4-4-4-4" />
-              <path d="m6 8-4 4 4 4" />
-              <path d="m14.5 4-5 16" />
-            </svg>{"GitHub projects"}</a>
-          <a className="button button-secondary" href="https://wa.me/37455318247" target="_blank" rel="noreferrer">WhatsApp</a>
-          <a className="button button-secondary" href="https://t.me/+37455318247" target="_blank" rel="noreferrer">Telegram</a>
+          <h3>Direct contact</h3>
+          {[
+            ...channels.slice(0, 2),
+            ['Email Ahmad', email, 'mailto:' + email, 'M2 5h20v14H2ZM2 5l10 8L22 5'],
+            ...channels.slice(2),
+          ].map(([label, value, href, path]) => (
+            <a key={label} className="channel" href={href} target={href.startsWith('https') ? '_blank' : undefined} rel="noreferrer">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={path} /></svg>
+              <span><small>{label}</small>{value}</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          ))}
+          <a className="button button-secondary resume-link" href="./Ahmad-Shirvani-Master-Resume.pdf" download>Download R&eacute;sum&eacute; (PDF) <span aria-hidden="true">&darr;</span></a>
           <button type="button" className="button button-secondary copy-email" onClick={copyEmail}>Copy email address</button>
           <p className="contact-copy-status" role="status">{copyStatus}</p>
         </div>

@@ -24,11 +24,7 @@ test('portfolio loads, lays out, and serves its local assets', async ({ page, re
   await expect(page).toHaveTitle(/Network & Systems Engineer/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Ahmad.*Shirvani/);
   await expect(page.locator('.packet-tracer-card')).toHaveCount(14);
-  const portrait = page.getByRole('img', { name: /Ahmad Shirvani in a navy suit/ });
-  expect(await portrait.evaluate(async image => {
-    await image.decode();
-    return image.naturalWidth;
-  })).toBeGreaterThan(0);
+  await expect(page.locator('.hero img')).toHaveCount(0);
 
   for (const toggle of await page.locator('.case-study summary, .lab-library > summary').all()) await toggle.click();
   for (const image of await page.locator('.case-study img').all()) {
@@ -106,7 +102,7 @@ test('recruiter actions and project destinations are available', async ({ page }
   const allLabs = page.getByRole('radio', { name: 'All', exact: true });
   await allLabs.focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('radio', { name: 'Routing' })).toBeChecked();
+  await expect(page.locator('.lab-library').getByRole('radio', { name: 'Routing', exact: true })).toBeChecked();
   await expect(page.locator('.lab-library').getByRole('status')).toHaveText('5 of 14 labs');
   await page.keyboard.press('ArrowLeft');
   await expect(page.locator('.lab-library').getByRole('status')).toHaveText('14 of 14 labs');
@@ -149,3 +145,31 @@ test('reports automated accessibility violations', async ({ page }, testInfo) =>
   }
 });
 
+
+test('message shortcut, topic selection and editable contact links', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', item => { if (item.type() === 'error') errors.push(item.text()); });
+  await page.goto('/');
+  const tab = page.locator('.message-tab');
+  await tab.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#contact')).toBeFocused();
+  await expect(tab).toBeHidden();
+  const draft = page.locator('#contact-message');
+  await page.getByLabel('Hiring manager', { exact: true }).check();
+  await page.getByLabel('Routing & switching', { exact: true }).check();
+  await page.getByLabel('Company', { exact: true }).fill('A & B');
+  await expect(draft).toHaveValue(/my team at A & B.*VLANs/);
+  await page.locator('.contact-panel').screenshot({ style: '.site-nav, .floating-top, .scroll-progress, .skip-link { visibility: hidden !important; }', path: 'test-results/contact-' + page.viewportSize().width + '.png' });
+  await draft.fill('Hello & thanks!');
+  for (const link of await page.locator('.send-actions a').all()) {
+    const url = new URL(await link.getAttribute('href'));
+    if (url.hostname === 'www.linkedin.com') continue;
+    expect(url.searchParams.get(url.protocol === 'mailto:' ? 'body' : 'text')).toBe('Hello & thanks!');
+  }
+  await page.getByText('Rebuild from selections').click();
+  await expect(draft).toHaveValue(/VLANs/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect(errors).toEqual([]);
+});
