@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch {
+      // Ignore storage access errors in restricted contexts.
+    }
+  </script>
+  <title>Enterprise Network Topology | Interactive Logical Map</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a href="#main-title" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">PT</span>
+        <div class="brand-copy">
+          <p class="brand-eyebrow">Packet Tracer Logical View</p>
+          <p class="brand-subtitle">Multi-site HQ, MPLS Core, Satellite Backup, DR &amp; Branch Topology</p>
+        </div>
+      </div>
+
+      <div class="header-actions toolbar">
+        <div class="sim-meta" aria-label="Capture status">
+          <span class="meta-pill">Mode: <strong>Realtime</strong></span>
+          <span class="meta-pill">Time: <strong>01:15:11</strong></span>
+        </div>
+
+        <button type="button" id="theme-toggle" class="btn btn-ghost theme-toggle">
+          <span class="theme-option theme-option--to-dark">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <span class="theme-label">Dark</span>
+            <span class="visually-hidden">Switch to dark theme</span>
+          </span>
+          <span class="theme-option theme-option--to-light">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <span class="theme-label">Light</span>
+            <span class="visually-hidden">Switch to light theme</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell">
+    <section class="hero-bar">
+      <div class="hero-copy">
+        <h1 id="main-title" tabindex="-1">Enterprise Multi-Site Network Topology</h1>
+        <p class="hero-desc">
+          Interactive responsive diagram of the HQ redundant campus, enterprise edge, MPLS provider core,
+          satellite backup link, disaster recovery site, branch offices, cable broadband, and cellular training links.
+        </p>
+      </div>
+
+      <dl class="kpi-strip" aria-label="Topology summary counts">
+        <div class="kpi-card">
+          <dt>Network Zones</dt>
+          <dd id="stat-zones">8</dd>
+        </div>
+        <div class="kpi-card">
+          <dt>Devices</dt>
+          <dd id="stat-devices">46</dd>
+        </div>
+        <div class="kpi-card">
+          <dt>Physical &amp; RF Links</dt>
+          <dd id="stat-links">51</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="controls-panel" aria-label="Topology filters and search">
+      <search class="search-box">
+        <form id="filter-form" class="search-form">
+          <label for="device-search" class="search-label">Find device or model</label>
+          <div class="search-input-wrap">
+            <input
+              type="search"
+              id="device-search"
+              name="q"
+              placeholder="e.g. CORE1, 2911, DMZ-WEB, PE2"
+              autocomplete="off"
+            >
+            <button type="button" id="clear-filters" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </search>
+
+      <div class="zone-filter-group" role="group" aria-label="Filter by network zone">
+        <button type="button" class="filter-pill is-active" data-zone="all" aria-pressed="true">All Zones</button>
+        <button type="button" class="filter-pill" data-zone="edge" aria-pressed="false">Enterprise Edge</button>
+        <button type="button" class="filter-pill" data-zone="satellite" aria-pressed="false">Satellite Backup</button>
+        <button type="button" class="filter-pill" data-zone="mpls" aria-pressed="false">MPLS Core</button>
+        <button type="button" class="filter-pill" data-zone="hq" aria-pressed="false">HQ Campus</button>
+        <button type="button" class="filter-pill" data-zone="dr" aria-pressed="false">Disaster Recovery</button>
+        <button type="button" class="filter-pill" data-zone="branch" aria-pressed="false">Branch Sites</button>
+        <button type="button" class="filter-pill" data-zone="broadband" aria-pressed="false">Cable Broadband</button>
+        <button type="button" class="filter-pill" data-zone="cellular" aria-pressed="false">Cellular Training</button>
+      </div>
+    </section>
+
+    <p id="live-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+
+    <section class="topology-section" aria-labelledby="map-heading">
+      <div class="section-header toolbar">
+        <div>
+          <h2 id="map-heading">Logical Topology Canvas</h2>
+          <p class="section-hint">Select any device to inspect its interfaces and connected links. Scroll or zoom on smaller screens.</p>
+        </div>
+        <div class="canvas-controls toolbar" role="group" aria-label="Canvas zoom controls">
+          <button type="button" id="zoom-out" class="btn btn-secondary" aria-label="Zoom out">−</button>
+          <span id="zoom-readout" class="zoom-readout" aria-live="off">100%</span>
+          <button type="button" id="zoom-in" class="btn btn-secondary" aria-label="Zoom in">+</button>
+          <button type="button" id="zoom-reset" class="btn btn-secondary">Fit View</button>
+        </div>
+      </div>
+
+      <div
+        id="topology-viewport"
+        class="topology-viewport"
+        role="region"
+        aria-label="Interactive network topology diagram"
+        tabindex="0"
+      >
+        <div id="topology-stage" class="topology-stage">
+          <svg
+            id="topology-svg"
+            class="topology-svg"
+            viewBox="0 0 1760 880"
+            role="group"
+            aria-label="Logical network diagram connecting Enterprise Edge, Satellite Backup, MPLS Provider Core, HQ Campus, Disaster Recovery, Branch Sites, Cable Broadband, and Cellular Training"
+          >
+            <title>Enterprise Network Logical Topology</title>
+            <g id="layer-zones"></g>
+            <g id="layer-links"></g>
+            <g id="layer-nodes"></g>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="legend-list" aria-label="Connection media legend">
+        <li class="legend-item">
+          <span class="legend-swatch swatch-straight" aria-hidden="true"></span>
+          <span>Copper Straight-Through</span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-swatch swatch-cross" aria-hidden="true"></span>
+          <span>Copper Crossover / Trunk</span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-swatch swatch-serial" aria-hidden="true"></span>
+          <span>Serial Space Link</span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-swatch swatch-coax" aria-hidden="true"></span>
+          <span>Coax / Central Office Link</span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-swatch swatch-wireless" aria-hidden="true"></span>
+          <span>Wi-Fi / Cellular RF</span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-dot dot-up" aria-hidden="true"></span>
+          <span>Link Up (Forwarding)</span>
+        </li>
+        <li class="legend-item">
+          <span class="legend-dot dot-stp" aria-hidden="true"></span>
+          <span>STP Alternate / Blocked</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="directory-section" aria-labelledby="directory-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="directory-heading">Responsive Zone &amp; Device Directory</h2>
+          <p class="section-hint">Card layout adapts automatically to screen and container width for mobile and tablet navigation.</p>
+        </div>
+      </div>
+      <div id="zone-cards-grid" class="zone-cards-grid"></div>
+    </section>
+
+    <section class="summary-section" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Zone Architecture Matrix</h2>
+      <div class="table-scroll" role="region" aria-labelledby="summary-heading" tabindex="0">
+        <table class="zone-table">
+          <caption>Overview of topology zones, hardware platforms, and primary WAN/LAN uplinks</caption>
+          <thead>
+            <tr>
+              <th scope="col">Zone</th>
+              <th scope="col">Devices</th>
+              <th scope="col">Key Platforms</th>
+              <th scope="col">Primary Uplinks &amp; Media</th>
+            </tr>
+          </thead>
+          <tbody id="zone-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Recreated from Cisco Packet Tracer Logical Workspace &bull; Responsive HTML, CSS Grid, Container Queries &amp; Native Dialog</p>
+    </div>
+  </footer>
+
+  <dialog id="device-dialog" class="device-dialog" aria-labelledby="dialog-title" closedby="any">
+    <div class="dialog-header">
+      <div>
+        <p id="dialog-zone" class="dialog-eyebrow"></p>
+        <h1 id="dialog-title" class="dialog-title"></h1>
+      </div>
+      <form method="dialog">
+        <button type="submit" value="close" class="btn btn-secondary dialog-close" aria-label="Close device details">
+          Close
+        </button>
+      </form>
+    </div>
+    <div id="dialog-body" class="dialog-body"></div>
+  </dialog>
+</body>
+</html>

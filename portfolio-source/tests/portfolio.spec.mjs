@@ -1,13 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test.beforeEach(async ({ page }) => {
-  // Keep local portfolio checks independent of the separately hosted lab.
-  await page.route('https://network-topology.plaingrid-it.workers.dev/', route =>
-    route.fulfill({ contentType: 'text/html', body: '<!doctype html><html lang="en"><head><title>Live lab fixture</title></head><body><main>Live lab fixture</main></body></html>' }),
-  );
-});
-
 test('portfolio loads, lays out, and serves its local assets', async ({ page, request }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -37,11 +30,14 @@ test('portfolio loads, lays out, and serves its local assets', async ({ page, re
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBe(await page.evaluate(() => document.documentElement.clientWidth));
 
-  for (const [asset, mime] of [['favicon.ico', 'image/x-icon'], ['social-preview.jpg', 'image/jpeg'],
+  // Vite and GitHub Pages serve different valid ICO media types.
+  for (const [asset, mime] of [['favicon.ico', ['image/x-icon', 'image/vnd.microsoft.icon']], ['social-preview.jpg', 'image/jpeg'],
     ['Ahmad-Shirvani-Master-Resume.pdf', 'application/pdf']]) {
     const result = await request.get(`/${asset}`);
     expect(result.ok(), asset).toBeTruthy();
-    expect(result.headers()['content-type']).toContain(mime);
+    const type = result.headers()['content-type']?.split(';')[0].trim().toLowerCase();
+    expect([mime].flat(), asset).toContain(type);
+    if (asset === 'favicon.ico') expect([...(await result.body()).subarray(0, 4)]).toEqual([0, 0, 1, 0]);
     if (mime === 'application/pdf') expect((await result.body()).subarray(0, 5).toString()).toBe('%PDF-');
   }
   expect(errors).toEqual([]);
@@ -195,4 +191,30 @@ test('rack shortcuts expose the existing topology with keyboard and pointer', as
   await expect(page.locator('.diagram-wrap svg[data-running]')).toHaveCount(1);
   await page.evaluate(() => window.scrollTo({top:document.body.scrollHeight, behavior:'instant'}));
   await expect(page.locator('.diagram-wrap svg[data-running]')).toHaveCount(0);
+});
+
+test('embedded capstone filters and device dialog work without stealing focus', async ({page}) => {
+  const errors = [];
+  page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
+  page.on('pageerror', error => errors.push(error.message));
+  await page.goto('/');
+  await page.locator('.capstone-case-study summary').click();
+  await page.locator('.live-topology iframe').scrollIntoViewIfNeeded();
+  const lab = page.frameLocator('.live-topology iframe');
+  const zone = lab.locator('.filter-pill[data-zone="mpls"]');
+  await expect(zone).toBeVisible();
+  await expect(lab.locator('[autofocus]')).toHaveCount(0);
+  await zone.click();
+  await expect(zone).toHaveAttribute('aria-pressed','true');
+  await lab.getByRole('button',{name:'All Zones',exact:true}).click();
+  await expect(zone).toHaveAttribute('aria-pressed','false');
+  const device = lab.locator('[data-node-id][role="button"]').first();
+  await device.focus();
+  await device.press('Enter');
+  await expect(lab.getByRole('dialog')).toBeVisible();
+  await expect(lab.locator('.dialog-close')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(lab.getByRole('dialog')).toBeHidden();
+  await expect(device).toBeFocused();
+  expect(errors).toEqual([]);
 });

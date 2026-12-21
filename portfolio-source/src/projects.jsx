@@ -94,7 +94,7 @@ export function Projects() {
                 <strong>Live capstone topology</strong>
                 <a href={liveTopologyUrl} target="_blank" rel="noreferrer">{liveTopologyUrl}</a>
               </figcaption>
-              <iframe src={liveTopologyUrl} title="Live interactive capstone network topology" loading="lazy" />
+              <iframe src="./capstone/index.html" title="Live interactive capstone network topology" loading="lazy" />
             </figure>
             <h4>{"Configuration and automation"}</h4>
             <p>{"The repository supplies staged Packet Tracer File Script Module JavaScript. The stages split topology creation and configuration into smaller runs to reduce load on the simulator. The source defines HSRP gateways, LACP trunks, multi-area OSPF, DHCP relay, and ACL and NAT controls."}</p>
