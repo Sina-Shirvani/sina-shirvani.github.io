@@ -251,6 +251,7 @@ export function Experience() {
               <details className="experience-disclosure" open>
                 <summary>Role details</summary>
                 <ul>
+                  <li><mark className="metric-chip">2,000+</mark> tickets handled.</li>
                   <li>During a four-month NOC assignment within this role, performed routine server and service checks and had an assigned target of closing 20 mixed-work tickets per day.</li>
                   <li>{"Troubleshot routing, switching, VPN, DNS/DHCP, Windows, and macOS issues across client environments."}</li>
                   <li>{"Improved service reliability across eight recurring client sites through Cisco and MikroTik configuration, VLAN trunks, routing protocols, firewall policies, ACL/NAT, and secure site-to-site VPNs."}</li>
