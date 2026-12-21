@@ -1,6 +1,13 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+const labBundle = process.env.LAB_BUNDLE;
+test.beforeEach(async ({page}) => {
+  await page.route('https://raw.githubusercontent.com/**/lab-sync/lab.json', route =>
+    labBundle ? route.fulfill({path:labBundle, contentType:'application/json'}) :
+      route.fulfill({json:{version:0}}));
+});
+
 test('portfolio loads, lays out, and serves its local assets', async ({ page, request }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -124,6 +131,7 @@ test('recruiter actions and project destinations are available', async ({ page }
 test('reports automated accessibility violations', async ({ page }, testInfo) => {
   await page.goto('/');
   for (const toggle of await page.locator('.case-study summary, .lab-library > summary').all()) await toggle.click();
+  await page.frameLocator('.live-topology iframe').locator('[data-node-id]').first().waitFor();
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   const findings = violations.map(({ id, impact, help, nodes }) => ({
@@ -203,6 +211,10 @@ test('embedded capstone filters and device dialog work without stealing focus', 
   const lab = page.frameLocator('.live-topology iframe');
   const zone = lab.locator('.filter-pill[data-zone="mpls"]');
   await expect(zone).toBeVisible();
+  if (labBundle) {
+    await expect(page.locator('.live-topology iframe')).toHaveAttribute('sandbox','allow-scripts allow-forms');
+    await expect(lab.locator('#topology-svg')).toHaveAttribute('role','group');
+  }
   await expect(lab.locator('[autofocus]')).toHaveCount(0);
   await zone.click();
   await expect(zone).toHaveAttribute('aria-pressed','true');

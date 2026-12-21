@@ -4,6 +4,48 @@ import { CampusTopology } from './campus-topology.jsx';
 import { LabLibrary } from "./lab-library.jsx";
 
 const liveTopologyUrl = 'https://network-topology.plaingrid-it.workers.dev/';
+const snapshotUrl = 'https://raw.githubusercontent.com/Sina-Shirvani/sina-shirvani.github.io/lab-sync/lab.json';
+
+function CapstoneFrame() {
+  const [snapshot, setSnapshot] = React.useState(null);
+  const figure = React.useRef(null);
+  React.useEffect(() => {
+    const details = figure.current.closest('details');
+    const controller = new AbortController();
+    let started = false;
+    async function load() {
+      if (!details.open || started) return;
+      started = true;
+      const timeout = setTimeout(() => controller.abort(), 4000);
+      try {
+        const response = await fetch(snapshotUrl, {
+          credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal,
+        });
+        if (!response.ok) throw Error('Snapshot unavailable');
+        const { version, html } = await response.json();
+        if (version !== 1 || typeof html !== 'string' || html.length > 700000 ||
+            !html.includes('id="topology-svg"') || /\sautofocus\b/i.test(html))
+          throw Error('Unsupported snapshot');
+        setSnapshot(html);
+      } catch {
+        setSnapshot('');
+      } finally {
+        clearTimeout(timeout);
+      }
+    }
+    details.addEventListener('toggle', load);
+    load();
+    return () => {
+      details.removeEventListener('toggle', load);
+      controller.abort();
+    };
+  }, []);
+  return <div ref={figure}>
+    {snapshot === '' ? <iframe src="./capstone/index.html" title="Live interactive capstone network topology" /> :
+      <iframe sandbox="allow-scripts allow-forms" srcDoc={snapshot || undefined}
+        title="Live interactive capstone network topology" aria-busy={snapshot === null} />}
+  </div>;
+}
 
 export function Projects() {
   return (
@@ -94,7 +136,7 @@ export function Projects() {
                 <strong>Live capstone topology</strong>
                 <a href={liveTopologyUrl} target="_blank" rel="noreferrer">{liveTopologyUrl}</a>
               </figcaption>
-              <iframe src="./capstone/index.html" title="Live interactive capstone network topology" loading="lazy" />
+              <CapstoneFrame />
             </figure>
             <h4>{"Configuration and automation"}</h4>
             <p>{"The repository supplies staged Packet Tracer File Script Module JavaScript. The stages split topology creation and configuration into smaller runs to reduce load on the simulator. The source defines HSRP gateways, LACP trunks, multi-area OSPF, DHCP relay, and ACL and NAT controls."}</p>
